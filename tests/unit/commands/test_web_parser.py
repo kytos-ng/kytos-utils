@@ -36,10 +36,10 @@ class TestWebParser(unittest.TestCase):
 
     @staticmethod
     @patch('kytos.cli.commands.web.api.WebAPI.update')
-    @patch('kytos.utils.config.KytosConfig')
-    def test_call(*args):
-        """Test call method."""
-        (_, mock_web_api) = args
+    @patch('kytos.utils.config.KytosConfig.get_remote_metadata')
+    def test_call(mock_metadata, mock_web_api):
+        """Dispatch without querying the controller version."""
         call('update', 'args')
 
+        mock_metadata.assert_not_called()
         mock_web_api.assert_called_with('args')

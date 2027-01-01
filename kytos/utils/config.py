@@ -14,7 +14,6 @@ import shutil
 from collections import namedtuple
 from configparser import ConfigParser
 from pathlib import Path
-from urllib.error import URLError
 from urllib.request import urlopen
 
 LOG = logging.getLogger(__name__)
@@ -171,20 +170,3 @@ class KytosConfig():
         meta_file = urlopen(meta_uri).read()
         metadata = json.loads(meta_file)
         return metadata
-
-    @classmethod
-    def check_versions(cls):
-        """Check if kytos and kytos-utils metadata are compatible."""
-        try:
-            kytos_metadata = cls.get_remote_metadata()
-            kytos_version = kytos_metadata.get('__version__')
-        except URLError as exc:
-            LOG.debug('Couldn\'t connect to kytos server: %s', exc)
-        else:
-            kutils_metadata = cls.get_metadata()
-            kutils_version = kutils_metadata.get('__version__')
-
-            if kytos_version != kutils_version:
-                logger = logging.getLogger()
-                logger.warning('kytos (%s) and kytos utils (%s) versions '
-                               'are not equal.', kytos_version, kutils_version)

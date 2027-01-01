@@ -36,10 +36,10 @@ class TestUsersParser(unittest.TestCase):
 
     @staticmethod
     @patch('kytos.cli.commands.users.api.UsersAPI.register')
-    @patch('kytos.utils.config.KytosConfig')
-    def test_call(*args):
-        """Test call method."""
-        (_, mock_users_api) = args
+    @patch('kytos.utils.config.KytosConfig.get_remote_metadata')
+    def test_call(mock_metadata, mock_users_api):
+        """Dispatch without querying the controller version."""
         call('register', 'args')
 
+        mock_metadata.assert_not_called()
         mock_users_api.assert_called_with('args')
