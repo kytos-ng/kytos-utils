@@ -6,6 +6,11 @@ This is a log of changes made to the *kytos-utils* project.
 [UNRELEASED] - Under development
 ********************************
 
+Fixed
+=====
+- Removed the version mismatch warning from the CLI because Kytos and
+  kytos-utils are released independently.
+
 [2025.2.0] - 2026-02-02
 ***********************
 

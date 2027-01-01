@@ -37,13 +37,13 @@ class TestNappsParser(unittest.TestCase):
 
     @staticmethod
     @patch('kytos.cli.commands.napps.api.NAppsAPI.install')
-    @patch('kytos.utils.config.KytosConfig')
-    def test_call(*args):
-        """Test call method."""
-        (_, mock_napps_api) = args
+    @patch('kytos.utils.config.KytosConfig.get_remote_metadata')
+    def test_call(mock_metadata, mock_napps_api):
+        """Dispatch without querying the controller version."""
         call_args = {'<napp>': 'all'}
         call('install', call_args)
 
+        mock_metadata.assert_not_called()
         mock_napps_api.assert_called_with(call_args)
 
     def test_parse_napps__all(self):
